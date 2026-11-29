@@ -29,7 +29,7 @@ Modular ship parts. Parts are 1 block unless their function says otherwise. They
 | Transport bay | Launches a storage drone carrying matter or parts to another ship you own. The sending ship needs one | Steel, Actuator, Circuit board | A low amount of materials per launch, plus electricity that scales with distance and rises exponentially past a short range | Low |
 | Electrolysis | Turns water ice into hydrogen and oxygen, and ammonia into nitrogen and hydrogen | Copper wire, Titanium alloy | 100 kW | Low |
 | Heat sink | Holds more heat before reaching dangerous levels | Graphite, Ceramic tile | None | None (stores heat) |
-| Radiator | Dissipates heat into space. Needs a face open to space, and output scales with how much surface is exposed | Radiator panel, Steel | None | None (removes heat) |
+| Radiator | Dissipates heat into space. Works better the more of its whole faces are exposed to space | Radiator panel, Steel | None | None (removes heat) |
 | Insulation | Resists 95% of temperature exchange with neighboring parts | Aerogel, Tungsten | None | None |
 | Lead plate | Blocks radiation. A part is protected when its entire face is covered, on at least two faces. A part 5 blocks wide needs 25 plates on one face and 25 on another. Scales in width but not depth: 1×1×1, 3×3×1, 5×5×1, and so on, at the same cost per block | Lead | None | None |
 | Heat ejector | Launches hot matter out, heavily lowering heat | Titanium alloy, Ceramic tile, Actuator | Matter | None (removes heat) |

@@ -27,7 +27,7 @@ Ships are made of modular parts. The full parts list, with cost to make and cost
 - **Grinders:** always have odd funnels that make resource gathering more challenging. The funnel is a fixed odd shape, and only matter passing through its opening is collected, so facing and mooring matter. They're massive: 5 blocks wide, even the weakest one. This encourages moving bodies to stations.
 - **Part size:** parts are 1 block unless stated otherwise. Parts can take up multiple slots and are always cuboid.
 - **Heat:** tracked per part. Heat spreads between neighboring parts over time. An overheated part shuts down until it cools to ambient temperature (21°C).
-- **Radiators:** a radiator needs a face open to space, and its output scales with how much of its surface is exposed. Big ships have a heat problem deep inside, so surface area becomes a design goal.
+- **Radiators:** a radiator works better the more of its whole faces are exposed to space. A face only counts if no other part touches it. Big ships have a heat problem deep inside, so exposed faces become a design goal.
 - **Stars:** heat rises the closer you get. Cooling, Insulation, and Starsteel let you go nearer, and overheated parts shut down. The danger is a gradual limit, not a wall.
 - **Distances:** asteroid fields and moons sit in clusters near stations, with long empty gaps between regions. Local play is slow and tactile, and hyperdrive is for crossing the gaps.
 - **Hazards:** environmental only, and nothing hunts you. See Hazards below.
@@ -54,7 +54,7 @@ Ships are made of modular parts. The full parts list, with cost to make and cost
 - **Builder drones:** a Builder bay releases 1 drone per part being built. Each drone launches outward, curves toward the construction, and returns when it's done.
 - **Facing:** every part snaps to the 3D grid and rotates in 90° steps before you place it.
 - **Connections:** electricity and storage are ship-wide pools. Only heat depends on neighboring parts.
-- **Damage:** collisions can destroy blocks, and Reinforced hull is immune. Blocks that lose their connection to the ship drift away as loose bodies.
+- **Damage:** collisions destroy whole parts, never single blocks of a part, and Reinforced hull is immune. Parts that lose their connection to the ship drift away as loose bodies.
 - **Paying:** the full cost leaves ship storage when you place a block. Cancelling a block that's still waiting for a drone refunds it.
 - **Flight model:** full center of mass and torque. Block mass shifts the center of mass, and off-center thrust spins the ship, so thruster placement and gyroscopes matter.
 - **Sizes:** every part has a fixed size per tier. Parts aren't stretchable, except flat parts, which scale in width but stay 1 block deep. Lead plates go 1×1×1, 3×3×1, 5×5×1, 7×7×1, and so on, and Solar generators go 3×3×1, 5×5×1, 7×7×1, and so on.
@@ -68,7 +68,7 @@ Ships are made of modular parts. The full parts list, with cost to make and cost
 - **Placing stored parts:** placing a part you already have takes the part's normal build time.
 - **Unlocking tiers:** each tier of each part is its own blueprint, bought at trade stations. You rebuild larger and the old part goes back to storage.
 - **Selling parts:** stations buy parts at full price, the same as they sell them for.
-- **Loose blocks:** blocks broken off by a collision drift as salvage. You can recover them with a tractor beam or cargo bay.
+- **Loose parts:** parts broken off by a collision drift as salvage. You can recover them with a tractor beam or cargo bay.
 - **Starting ship:** a tiny working ship with a hull, a thruster, a small storage bay, a battery, a solar generator, and a tier 1 grinder. You can mine right away, then buy your first Fabricator and Assembler. A trade station is in sight at the start, so the first loop is mine a nearby body, sell elements there, and buy your first machines.
 - **Drones:** Builder drones can't be lost. They always return safely.
 - **Mass units:** the unit is called Mass. It's an abstract unit, and scales are fudged heavily since whole solar systems can't be simulated accurately.
