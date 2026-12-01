@@ -27,7 +27,7 @@ Ships are made of modular parts. The full parts list, with cost to make and cost
 - **Grinders:** always have odd funnels that make resource gathering more challenging. The funnel is a fixed odd shape, and only matter passing through its opening is collected, so facing and mooring matter. They're massive: 5 blocks wide, even the weakest one. This encourages moving bodies to stations.
 - **Part size:** parts are 1 block unless stated otherwise. Parts can take up multiple slots and are always cuboid.
 - **Heat:** tracked per part. Heat spreads between neighboring parts over time. An overheated part shuts down until it cools to ambient temperature (21°C).
-- **Radiators:** a radiator works better the more of its whole faces are exposed to space. A face only counts if no other part touches it. Big ships have a heat problem deep inside, so exposed faces become a design goal.
+- **Radiators:** a radiator's efficiency is the share of its surface blocks with a clear line to space (see Exposure below). Big ships have a heat problem deep inside, so exposed blocks become a design goal.
 - **Stars:** heat rises the closer you get. Cooling, Insulation, and Starsteel let you go nearer, and overheated parts shut down. The danger is a gradual limit, not a wall.
 - **Distances:** asteroid fields and moons sit in clusters near stations, with long empty gaps between regions. Local play is slow and tactile, and hyperdrive is for crossing the gaps.
 - **Hazards:** environmental only, and nothing hunts you. See Hazards below.
@@ -89,6 +89,18 @@ Body types, what they're made of, and spawn weights are in `BODIES.md`.
 
 ---
 
+## Exposure
+
+Parts that need open space work at a percentage set by how much of them is exposed.
+
+- Each surface block casts a ray outward toward space. For a Solar generator, the rays point toward the nearest star.
+- A block counts as exposed if its ray reaches space without hitting anything. The share of exposed blocks is the part's efficiency. Example: a 3×3 face with 5 exposed blocks works at 55%.
+- Parts that use exposure: Radiator, Solar generator, Scoop, Sensor array, Heat ejector, and Thruster.
+- The Solar generator's exposure combines with its other rules: it also makes more the closer it is to the star and the more directly it faces it.
+- The rays only run again when something changes, such as a part being placed, removed, or destroyed. They're worked through in a queue, one per frame, so big vessels don't lag.
+
+---
+
 ## Hazards
 
 Environmental only. Nothing hunts you.
@@ -143,3 +155,4 @@ Station types and spawn weights are in `POIS.md`.
 - What mass does each celestial rank need?
 - Gas giants, comets, and neutron stars are named as harvest sources but aren't in `BODIES.md` yet. Should they be added?
 - What's the right size bonus for bigger parts? The placeholder is 1.1x output for each tier above the first.
+- Exposure rays run one per frame, but a single 23-wide part has thousands of surface blocks. Should the budget be one part per frame, or a set number of rays per frame?
