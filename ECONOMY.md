@@ -198,13 +198,13 @@ A default quest pays 100 credits. Quest payouts use full value, not the 0.8x sta
 
 ### Body value
 
-A body's value is every element and material in it, including its covering, at the prices above. The station pays 2x that total for a body it asked for.
+A body's value is every element and material in it, including its natural material, at the prices above. The station pays 2x that total for a body it asked for.
 
-Example: a 1,000 Mass asteroid, covered in regolith.
+Example: a 1,000 Mass asteroid whose natural material is regolith.
 
 | Part of the body | Share | Mass | Credits per Mass | Value |
 |---|---|---|---|---|
-| Regolith covering | 40% | 400 | 1.1 | 440 |
+| Regolith | 40% | 400 | 1.1 | 440 |
 | Iron | 30% | 300 | 1 | 300 |
 | Nickel | 20% | 200 | 3 | 600 |
 | Silicon | 10% | 100 | 1 | 100 |
