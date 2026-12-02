@@ -29,13 +29,13 @@ Modular ship parts. Parts are 1 block unless their function says otherwise. They
 | Transport bay | Launches a storage drone carrying matter or parts to another ship you own. The sending ship needs one | Steel, Actuator, Circuit board | A low amount of materials per launch, plus electricity that scales with distance and rises exponentially past a short range | Low |
 | Electrolysis | Turns water ice into hydrogen and oxygen, and ammonia into nitrogen and hydrogen | Copper wire, Titanium alloy | 100 kW | Low |
 | Heat sink | Holds more heat before reaching dangerous levels | Graphite, Ceramic tile | None | None (stores heat) |
-| Radiator | Dissipates heat into space. Efficiency is the share of its surface blocks with a clear line to space (see IDEAS.md Exposure) | Radiator panel, Steel | None | None (removes heat) |
+| Radiator | Dissipates heat into space. Efficiency is set by how many of its exposed face's 5 rays reach space (see IDEAS.md Exposure) | Radiator panel, Steel | None | None (removes heat) |
 | Insulation | Resists 95% of temperature exchange with neighboring parts | Aerogel, Tungsten | None | None |
 | Lead plate | Blocks radiation. A part is protected when its entire face is covered, on at least two faces. A part 5 blocks wide needs 25 plates on one face and 25 on another. Scales in width but not depth: 1×1×1, 3×3×1, 5×5×1, and so on, at the same cost per block | Lead | None | None |
 | Heat ejector | Launches hot matter out, heavily lowering heat. Needs exposure to space | Titanium alloy, Ceramic tile, Actuator | Matter | None (removes heat) |
 | Coolant pump | Moves heat from one part to another on purpose. Built with Cryonite, it moves heat 10x better than with Ammonia or Water ice | Actuator, Copper wire, [Ammonia, Water ice, Cryonite] | 10 kW | None |
 | Battery | Increases ship electricity capacity, in tiers from kilowatts to gigawatts and up | [Lithium, Zinc], Copper wire, Polymer | None | Low |
-| Solar generator | Makes electricity from a nearby star. Output rises the closer it is and the more it faces the star directly. Shaded blocks lower efficiency (see IDEAS.md Exposure). Flat: scales in width, not depth | Glass, Circuit board, Silicon | None | Low |
+| Solar generator | Makes electricity from a nearby star. Output rises the closer it is and the more it faces the star directly. Efficiency comes from its exposed face's 5 rays toward the star (see IDEAS.md Exposure). Flat: scales in width, not depth | Glass, Circuit board, Silicon | None | Low |
 | Thermal generator | Slowly turns high heat into electricity | Copper wire, Titanium alloy, Graphite | None | None (uses heat) |
 | Burner | Makes a lot of heat out of matter | Ceramic tile, Titanium alloy | Pyrium (most heat), or Hydrogen and Oxygen (less heat) | High |
 | Fission generator | Makes intense heat out of radioactive material | Lead, Boron, Steel | Uranium | Intense |
@@ -44,7 +44,7 @@ Modular ship parts. Parts are 1 block unless their function says otherwise. They
 | Hyperdrive | Lets the vessel go really fast, as long as it's on | Moovium, Circuit board | 1 MW | High |
 | Scoop | Collects trace matter from open space, or lots of matter from gas giants and stars, including helium-3. Needs exposure to space | Titanium alloy, Carbon fiber | 10 kW | Medium |
 | Shield generator | Absorbs damage, and protects parts and batteries in range from the effects of solar flares | Superconductor coil, Voidglass | 100 kW | Medium |
-| Sensor array | Reveals bodies at range and shows their matter makeup. Needs exposure to space | Glass, Circuit board, Silicon | 10 kW | Low |
+| Sensor array | Reveals bodies at range and shows their matter makeup. Doesn't need line of sight | Glass, Circuit board, Silicon | 10 kW | Low |
 | Autopilot | Holds a course or station so you can work on other vessels | Circuit board, Copper wire | 1 kW | None |
 | Gyroscope | Rotates the ship without thrust | Bearing, Steel | 10 kW | Low |
 | Refinery | Breaks down natural materials, like regolith and basalt, into elements. Doesn't handle water ice or ammonia, which go through electrolysis. Massive: 5 blocks wide, even the weakest one, like the grinder | Steel, Actuator, Ceramic tile | 100 kW | Medium |
