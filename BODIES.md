@@ -10,3 +10,13 @@ The bodies you harvest. Each body has a spawn weight. When a body spawns, the ga
 | Star | 5 | All elements, in varying amounts | Insanely hot to approach |
 
 "Ice moons" and "volcanic moons" in other docs mean moons covered in water ice or basalt.
+
+---
+
+## Placeholder body model
+
+For now, a body is a sphere of evenly mixed matter. Every part of it has the same makeup, covering included.
+
+- The Grinder harvests it over time. Each tick takes some of its Mass as resources and shrinks the sphere.
+- When all of its Mass is gone, the body is gone.
+- Later this may change to voxels. See the Open questions in `IDEAS.md`.

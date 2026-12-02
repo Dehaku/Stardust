@@ -24,7 +24,7 @@ Ships are made of modular parts. The full parts list, with cost to make and cost
 ## Notes
 
 - **Matter:** any element or material that gets harvested, such as iron, silicon, helium, or hydrogen.
-- **Grinders:** always have odd funnels that make resource gathering more challenging. The funnel is a fixed odd shape, and only matter passing through its opening is collected, so facing and mooring matter. They're massive: 5 blocks wide, even the weakest one. This encourages moving bodies to stations.
+- **Grinders:** have a harvest zone in front of them, as wide as the grinder and 1 block deep. It "melts" bodies in the zone, which just means harvesting them over time and moving the resources into the ship. A sphere body gives up its resources and shrinks. A voxel body loses voxels and gives the same resources. A funnel covers the zone. It's a physics collider that leads to the harvest plane, and it doesn't do anything to the material. It stops you pushing the grinder up against a giant body, so you have to shrink the body with mining equipment or drag it to a station. Grinders are massive: 5 blocks wide, even the weakest one. This encourages moving bodies to stations.
 - **Part size:** parts are 1 block unless stated otherwise. Parts can take up multiple slots and are always cuboid.
 - **Heat:** tracked per part. Heat spreads between neighboring parts over time. An overheated part shuts down until it cools to ambient temperature (21°C).
 - **Radiators:** a radiator's efficiency is set by how many of its exposed face's 5 rays reach space (see Exposure below). Big ships have a heat problem deep inside, so exposed blocks become a design goal.
@@ -157,3 +157,4 @@ Station types and spawn weights are in `POIS.md`.
 - What mass does each celestial rank need?
 - Gas giants, comets, and neutron stars are named as harvest sources but aren't in `BODIES.md` yet. Should they be added?
 - What's the right size bonus for bigger parts? The placeholder is 1.1x output for each tier above the first.
+- Should bodies move from the placeholder sphere to voxels using Fraktalia's Voxelica? It would let bodies change shape as they're worked on. First test whether a moving, rotating body can be carved, whether it can collide as a kinematic body, how fast carving and collider rebuilds are, how to read each voxel's element, and how to split disconnected pieces into new bodies.
