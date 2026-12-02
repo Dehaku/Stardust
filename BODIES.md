@@ -17,10 +17,11 @@ The natural material is part of a body's mix, just like the elements. It's harve
 
 ## Placeholder body model
 
-For now, a body is a cluster of overlapping spheres, like a rubble pile. Spheres range from 0.5 to 4 meters across, with a block being 1 meter. Each sphere holds a random mixture of the body's composition, so they differ from one another. The outermost spheres have a higher concentration of the natural material (the covering) than the inner ones. The natural material is still just another part of the mix, not a separate mechanic.
+For now, a body is a cluster of overlapping spheres, like a rubble pile. Spheres range from 0.5 to 4 meters across, with a block being 1 meter. Sizes are weighted toward small, so there are fewer big spheres. Each sphere holds a random mixture of the body's composition, so they differ from one another. The outermost spheres have a higher concentration of the natural material (the covering) than the inner ones. The natural material is still just another part of the mix, not a separate mechanic.
 
 - The Grinder harvests every sphere that overlaps its harvest zone. Each sphere gives up Mass equal to the Grinder's tier per second, so a tier 1 takes 1 per second, a tier 2 takes 2 per second, and a tier 7 takes 7 per second. The sphere shrinks as its Mass is taken.
 - More spheres in the zone means faster mining. A higher tier is both wider and faster, but it's more about size than speed.
+- A body is many spheres, so its total Mass is mostly about how many spheres it has. For a body quest, what matters is the overall size of the body you find.
 - Each sphere's color skews toward the material it's mostly made of. For now every element and material has a random color. A more sensible color scheme comes after prototyping or the move to voxels.
 - When a sphere's Mass is gone, the sphere is gone. When all of them are gone, the body is gone.
 - Mining tools break a body into new, smaller clusters:
