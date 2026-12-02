@@ -36,11 +36,11 @@ Ships are made of modular parts. The full parts list, with cost to make and cost
 - **Converters:** fusion and fission converters take massive amounts of electricity, so the converter chain only works at huge scale.
 - **Stock:** tracked per ship.
 - **Mining tools:** the mass cannon, laser cannon, and charge launcher are mining tools, not combat weapons.
-- **Mass cannon:** chips off pieces much smaller than the sphere it hits, so you can work with them early on. Each shot chips off 5 Mass per block of the cannon, not a fraction of the sphere, so tier 1 chips 5, tier 2 chips 135, and tier 3 chips 625. The regolith slug chips a quarter as much. Kinetic ammo is the cost.
-- **Drill:** works like the Mass cannon, but slower, and it costs no materials. It chips a tenth as much per shot as a Mass cannon of the same tier, making tiny spheres that are easy to harvest.
+- **Mass cannon:** chips off pieces much smaller than the sphere it hits, so you can work with them early on. Each shot chips off 5 Mass per block of the cannon, not a fraction of the sphere, so tier 1 chips 5, tier 2 chips 135, and tier 3 chips 625. The regolith slug chips a quarter as much. It fires 1 shot per second. Kinetic ammo is the cost.
+- **Drill:** works like the Mass cannon, but slower, and it costs no materials. It chips a tenth as much per shot as a Mass cannon of the same tier, making tiny spheres that are easy to harvest. It fires 0.25 shots per second.
 - **Laser cannon:** splits a sphere in half into two identical spheres, each with half the Mass. A cut takes time based on the sphere's cut area. A tier 1 laser puts out 1 MW and cuts 5 square meters per second, and higher tiers put out more MW and cut faster. The sphere keeps its cut progress, so you can pull off if you run out of power or heat without losing progress. It leaves you a big but more manageable sphere to haul off. It uses heat and electricity.
 - **Charge launcher:** charges explode 10 seconds after launch and dislodge a sphere from its body, turning it into its own body with the Mass it carries. The sphere flies off under physics. A sphere takes explosive Mass equal to its radius in meters, squared. Cheap, but messy.
-- **Cargo bay:** it's massive and very cheap, made from a basic material. Tier 1 is 9 wide and tier 2 is 18 wide. A body inside is frozen and welded to the bay, so it doesn't move and its Mass is added to the bay's, which is easier on the physics engine. If the doors touch the body before they can close and weld, they open straight away. The doors have no collision or physics while opening or closing, so they never push the body.
+- **Cargo bay:** it's massive and very cheap, made from a basic material (Steel). It's a hollow cube, 9 wide at tier 1 and doubling every tier (9, 18, 36, 72, and so on, up to 4,608 at tier 10), so only its shell counts for cost and Mass. It costs half as much per block as usual. A body inside is frozen and welded to the bay, so it doesn't move and its Mass is added to the bay's, which is easier on the physics engine. If the doors touch the body before they can close and weld, they open straight away. The doors have no collision or physics while opening or closing, so they never push the body.
 - **Tractor beam:** physics based, with no hard limits. A heavy body is simply hard to move.
 - **Starting out:** players get their first Fabricator and Assembler from stations, since both need level 2 materials to build.
 - **Selling:** unused elements can be sold to stations for credits. Stations sell parts and part blueprints for credits. Stations buy at 0.8x of an item's value and sell at full value. A blueprint unlocks building that part yourself, and you can still buy finished parts from stations without it.
@@ -156,11 +156,11 @@ Station types and spawn weights are in `POIS.md`.
 
 - What does the early game look like after the starting ship?
 - Units are measured in Mass. How does mined element Mass turn into material amounts? This decides the amounts in material recipes.
-- Do Specialized producers need their rare material's recipe inputs, or do they make it from nothing?
+- Do Specialized producers need their rare material's recipe inputs, or do they make it from nothing? With a 10x rarity premium, making rare materials from cheap elements and selling them is a big profit loop.
 - Gas giants, comets, and neutron stars are named as harvest sources but aren't in `BODIES.md` yet. Should they be added?
 - What's the right size bonus for bigger parts? The placeholder is 1.1x output for each tier above the first.
-- Cargo bays are 9 wide at tier 1 and 18 wide at tier 2. What's the pattern after that: 9 times the tier, or doubling? Is it a full cube, 9×9×9?
-- A solid 9×9×9 Cargo bay is 729 blocks, about 10,500 credits at Steel prices. How should it be very cheap: a hollow shell that only counts its walls, or a cheaper rate per block?
-- How often does the Mass cannon fire, and how fast is the Drill?
+- How thick are the Cargo bay's walls, and does its half cost per block come from half the Mass per block or from a discount? With 1-block walls at 7.2 credits per block, a tier 1 bay is about 2,800 credits.
+- How fast do Fabricators and Assemblers craft?
+- At what temperature does a part shut down, and does it vary by part?
 - Elements and materials have random colors for now. What should a sensible color system be?
 - Should bodies move from the placeholder spheres to voxels using Fraktalia's Voxelica? It would let bodies change shape as they're worked on. First test whether a moving, rotating body can be carved, whether it can collide as a kinematic body, how fast carving and collider rebuilds are, how to read each voxel's element, and how to split disconnected pieces into new bodies.

@@ -146,7 +146,7 @@ Grinders and Refineries are 5 × 5 × 5 cubes, 125 blocks, so their price is the
 | Hull / Frame | 22.3 | 1 | 22.3 |
 | Scoop | 22.3 | 1 | 22.3 |
 | Fusion generator | 24.0 | 27 | 648.0 |
-| Cargo bay | 14.4 | 729 | Under review |
+| Cargo bay | 7.2 | 386 (hollow shell) | 2,779.2 |
 | Charge launcher | 24.5 | 1 | 24.5 |
 | Mooring clamp | 24.5 | 1 | 24.5 |
 | Docking clamp | 24.5 | 1 | 24.5 |
@@ -306,4 +306,4 @@ Part: 10 Mass of Lead is 30, times 1.2 = **36 credits**. It's one step at 1.2x. 
 - **Converters:** a converter can turn cheap elements into pricier ones, like 9 Helium (9 credits) into 4 Beryllium (12 credits). Massive electricity is the only limit.
 - **Cheap parts:** most parts cost 15 to 100 credits per block, which is a fraction of one quest. Only Grinders and Refineries, and the Moovium and Voidglass parts, cost much more.
 - **Lead plates:** at 36 credits per block, covering both faces of a 5-wide part takes 50 blocks of plate and 1,800 credits, whether they're placed as one flat plate per face or as single blocks.
-- **Cargo bay:** it's now 9×9×9, 729 blocks. At Steel prices (14.4 per block) a solid one would cost about 10,500 credits, which isn't very cheap. See Open questions in `IDEAS.md`.
+- **Cargo bay:** it's a hollow cube, so only the shell counts. I assumed 1-block-thick walls, which is 386 blocks at tier 1. At half the usual cost per block (7.2 for Steel), that's about 2,800 credits, against about 10,500 if it were solid. The shell grows with surface area, so tier 2 is about 12,500 credits and tier 3 about 53,000.
