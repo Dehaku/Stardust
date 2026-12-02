@@ -6,20 +6,20 @@ Modular ship parts. Parts are 1 block unless their function says otherwise. They
 **Cost to use:** what the part consumes while running. **None** means it uses nothing. Electricity is given in kW, MW, or GW.
 **Heat made:** how much heat the part makes while running: None, Low, Medium, High, or Intense.
 **Alternatives:** items in brackets are options, and any one of them works. For example, `[Lithium, Zinc]` means either Lithium or Zinc.
-**Tiers:** all values are for tier 1. Parts are cubes that start 1 wide unless stated otherwise. The Grinder and Refinery start at 5, and generators and converters (Solar, Thermal, Fission, Fusion, and Shield generators, and Fusion and Fission converters) start at 3. The Solar generator and Lead plate are flat: they scale in width but stay 1 block deep. Each tier grows 2 wide, for 10 tiers. Cost, output, heat, and power use scale with the block count, and output gets a small bonus for bigger parts. See IDEAS.md Notes.
+**Tiers:** all values are for tier 1. Parts are cubes that start 1 wide unless stated otherwise. The Grinder and Refinery start at 5, and generators and converters (Solar, Thermal, Fission, Fusion, and Shield generators, and Fusion and Fission converters) start at 3. The Solar generator and Lead plate are flat: they scale in width but stay 1 block deep. Each tier grows 2 wide, for 10 tiers, except the Cargo bay, which is 9 wide at tier 1 and 18 wide at tier 2. Cost, output, heat, and power use scale with the block count, and output gets a small bonus for bigger parts. See IDEAS.md Notes.
 
 | Part | Function | Cost to make | Cost to use | Heat made |
 |---|---|---|---|---|
 | Hull / Frame | Structural base that other parts attach to | Titanium alloy, Carbon fiber | None | None |
 | Reinforced hull | Hull block that's immune to collision damage. Useful for ramming and moving bodies kinetically | Armor plating | None | None |
 | Storage bay | Raises maximum matter capacity | Titanium alloy, Polymer | None | None |
-| Cargo bay | Carries whole bodies, if it can close on one | Steel, Actuator | 10 kW | None |
+| Cargo bay | Massive hold for carrying bodies: 9 wide at tier 1, 18 wide at tier 2. A body inside is frozen and welded to the bay and adds its Mass to it. The doors open straight away if they touch the body before they can close, and have no collision or physics while moving | Steel | 10 kW | None |
 | Grinder | Melts bodies in its harvest zone, as wide as the grinder and 1 block deep, harvesting them over time and moving the resources into the ship. A funnel-shaped physics collider covers the zone, so only spheres that fit through its opening, the grinder's width, can reach the zone. Each sphere in the zone gives up Mass per second equal to the Grinder's tier. Massive: 5 blocks wide, even the weakest one (see IDEAS.md Notes) | Steel, Bearing | 100 kW | High |
-| Drill | Mining tool. Works like the Mass cannon, but slower, and costs no materials. Makes tiny spheres that are easy to harvest | Tungsten, Steel | 1 kW | Medium |
-| Mass cannon | Mining tool. Chips off pieces much smaller than the sphere, so you can work with them early on. Each shot is a fixed Mass set by the ammo | Steel, Copper wire | [Kinetic ammo, Regolith slug] | Low |
-| Laser cannon | Mining tool. Splits a sphere in half into two identical spheres, leaving a big but more manageable one to haul off | Glass, Copper wire, Circuit board | A lot of electricity, scaling with the sphere's size (about its radius squared) | High |
-| Charge launcher | Mining tool. Launches explosive charges that go off 10 seconds later and dislodge a sphere from its body, turning it into its own body with the Mass it carries. Cheap, but messy | Steel, Actuator | Explosive charge | Low |
-| Tractor beam | Moves matter without touching it | Moovium | 100 kW | Low |
+| Drill | Mining tool. Works like the Mass cannon, but slower, and costs no materials. Chips a tenth as much per shot as a Mass cannon of the same tier, making tiny spheres that are easy to harvest | Tungsten, Steel | 1 kW | Medium |
+| Mass cannon | Mining tool. Chips off pieces much smaller than the sphere, so you can work with them early on. Each shot chips off 5 Mass per block of the cannon, and the regolith slug chips a quarter as much | Steel, Copper wire | [Kinetic ammo, Regolith slug] | Low |
+| Laser cannon | Mining tool. Splits a sphere in half into two identical spheres, leaving a big but more manageable one to haul off. A cut takes time based on the sphere's cut area, and the sphere keeps its cut progress if you pull off, so nothing is lost if you run out of power or heat. Higher tiers put out more MW and cut faster | Glass, Copper wire, Circuit board | 1 MW at tier 1 (cuts 5 square meters per second), more at higher tiers, while cutting | High |
+| Charge launcher | Mining tool. Launches explosive charges that go off 10 seconds later and dislodge a sphere from its body, turning it into its own body with the Mass it carries. A sphere takes explosive Mass equal to its radius in meters, squared. Cheap, but messy | Steel, Actuator | Explosive charge | Low |
+| Tractor beam | Moves matter without touching it. Physics based, with no hard limits | Moovium | 100 kW | Low |
 | Thruster | Gives speed. Needs exposure to space | Titanium alloy, Ceramic tile | Propellant | High |
 | Fusion converter | Fuses lighter elements into heavier ones | Superconductor coil, Circuit board, Tungsten | 1 GW | Intense |
 | Fission converter | Breaks elements into smaller elements | Superconductor coil, Boron, Lead | 1 GW | Intense |

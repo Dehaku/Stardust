@@ -1,6 +1,6 @@
 # Stardust: Celestial Bodies
 
-The bodies you harvest. Bodies are generated on one continuous scale of Mass, from the smallest asteroid to the largest sun, and anything in between. Asteroid, Moon, Planet, and Star are names for ranges of that scale. Each type has a spawn weight, and the game rolls a type weighted by it, then picks a size within that range. The weights and Mass ranges below are placeholders.
+The bodies you harvest. Bodies are generated on one continuous scale of Mass, from the smallest asteroid to the largest sun, and anything in between. Asteroid, Moon, Planet, and Star are names for ranges of that scale. Each type has a spawn weight, and the game rolls a type weighted by it, then picks a size within that range. The spawn weights below are placeholders, but the Mass ranges are settled.
 
 | Body | Spawn weight | Mass range | Made of | Notes |
 |---|---|---|---|---|
@@ -46,8 +46,10 @@ For now, a body is a cluster of overlapping spheres, like a rubble pile.
 
 **How the tools work on a body**
 - **Grinder:** it harvests every sphere that overlaps its harvest zone. Each sphere gives up Mass equal to the Grinder's tier per second, so tier 1 takes 1 per second and tier 7 takes 7. The sphere shrinks as its Mass is taken, and it's gone when its Mass is gone. Only spheres that fit through the funnel opening, which is the grinder's width, can reach the zone. A giant sphere is too big to process, which is what the other tools are for.
-- **Mass cannon:** it chips off pieces much smaller than the sphere, so you can work with them in the early game. Each shot is a fixed Mass set by the ammo, not a fraction of the sphere. The regolith slug chips a quarter as much. Chips come from the outside first, so early chips are mostly the natural material.
-- **Drill:** it acts like the Mass cannon, but slower, and it costs no materials. It makes tiny spheres that are easy to harvest.
-- **Laser cannon:** it splits a sphere in half into two identical spheres, each with half the Mass and about 0.79 of the radius. The power draw scales with the sphere's size, about its radius squared. It leaves you a big but more manageable sphere to haul off.
-- **Charge launcher:** an explosive charge dislodges a sphere from the body altogether. The sphere becomes its own body with the Mass it carries, and it flies off under physics.
+- **Mass cannon:** it chips off pieces much smaller than the sphere, so you can work with them in the early game. Each shot chips off 5 Mass per block of the cannon, not a fraction of the sphere, so tier 1 chips 5, tier 2 chips 135, and tier 3 chips 625. The regolith slug chips a quarter as much. Chips come from the outside first, so early chips are mostly the natural material.
+- **Drill:** it acts like the Mass cannon, but slower, and it costs no materials. It chips a tenth as much per shot as a Mass cannon of the same tier, making tiny spheres that are easy to harvest.
+- **Laser cannon:** it splits a sphere in half into two identical spheres, each with half the Mass and about 0.79 of the radius. A cut takes time based on the sphere's cut area, about π × radius². A tier 1 laser puts out 1 MW and cuts 5 square meters per second, and higher tiers put out more MW and cut faster. A 4,000 Mass sphere takes about 13 seconds at tier 1, and a million-Mass sphere about 9 minutes. The sphere keeps its cut progress, so you can pull off if you run out of power or heat and pick up later without losing progress. It leaves you a big but more manageable sphere to haul off.
+- **Charge launcher:** an explosive charge dislodges a sphere from the body altogether. The sphere becomes its own body with the Mass it carries, and it flies off under physics. A sphere takes explosive Mass equal to its radius in meters, squared. For example, a 4,000 Mass sphere takes about 21, and a million-Mass sphere about 830.
 - **Splitting:** when a sphere is removed, any group of spheres that loses its connection to the rest becomes its own body.
+- **Cargo bay:** it's massive and very cheap, 9 wide at tier 1 and 18 wide at tier 2. A body inside is frozen and welded to the bay, so it doesn't move, and its Mass is added to the bay's. That's easier on the physics engine. If the doors touch the body before they can close and weld, they open straight away. The doors have no collision or physics while opening or closing, so they never push the body.
+- **Tractor beam:** it's physics based, with no hard limits. A heavy body is simply hard to move.

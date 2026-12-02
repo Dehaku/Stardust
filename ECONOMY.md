@@ -146,7 +146,7 @@ Grinders and Refineries are 5 × 5 × 5 cubes, 125 blocks, so their price is the
 | Hull / Frame | 22.3 | 1 | 22.3 |
 | Scoop | 22.3 | 1 | 22.3 |
 | Fusion generator | 24.0 | 27 | 648.0 |
-| Cargo bay | 24.5 | 1 | 24.5 |
+| Cargo bay | 14.4 | 729 | Under review |
 | Charge launcher | 24.5 | 1 | 24.5 |
 | Mooring clamp | 24.5 | 1 | 24.5 |
 | Docking clamp | 24.5 | 1 | 24.5 |
@@ -306,3 +306,4 @@ Part: 10 Mass of Lead is 30, times 1.2 = **36 credits**. It's one step at 1.2x. 
 - **Converters:** a converter can turn cheap elements into pricier ones, like 9 Helium (9 credits) into 4 Beryllium (12 credits). Massive electricity is the only limit.
 - **Cheap parts:** most parts cost 15 to 100 credits per block, which is a fraction of one quest. Only Grinders and Refineries, and the Moovium and Voidglass parts, cost much more.
 - **Lead plates:** at 36 credits per block, covering both faces of a 5-wide part takes 50 blocks of plate and 1,800 credits, whether they're placed as one flat plate per face or as single blocks.
+- **Cargo bay:** it's now 9×9×9, 729 blocks. At Steel prices (14.4 per block) a solid one would cost about 10,500 credits, which isn't very cheap. See Open questions in `IDEAS.md`.
