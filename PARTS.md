@@ -14,7 +14,7 @@ Modular ship parts. Parts are 1 block unless their function says otherwise. They
 | Reinforced hull | Hull block that's immune to collision damage. Useful for ramming and moving bodies kinetically | Armor plating | None | None |
 | Storage bay | Raises maximum matter capacity | Titanium alloy, Polymer | None | None |
 | Cargo bay | Carries whole bodies, if it can close on one | Steel, Actuator | 10 kW | None |
-| Grinder | Melts bodies in its harvest zone, as wide as the grinder and 1 block deep, harvesting them over time and moving the resources into the ship. A funnel-shaped physics collider covers the zone, so giant bodies can't be pushed against it. Massive: 5 blocks wide, even the weakest one (see IDEAS.md Notes) | Steel, Bearing | 100 kW | High |
+| Grinder | Melts bodies in its harvest zone, as wide as the grinder and 1 block deep, harvesting them over time and moving the resources into the ship. A funnel-shaped physics collider covers the zone, so giant bodies can't be pushed against it. Each sphere in the zone gives up Mass per second equal to the Grinder's tier. Massive: 5 blocks wide, even the weakest one (see IDEAS.md Notes) | Steel, Bearing | 100 kW | High |
 | Drill | Turns a big body into multiple smaller ones, losing some mass in the process | Tungsten, Steel | 1 kW | Medium |
 | Mass cannon | Mining tool. Chips pieces off a body for drills and grinders to work on | Steel, Copper wire | [Kinetic ammo, Regolith slug] | Low |
 | Laser cannon | Mining tool. Slices a body precisely in a chosen direction | Glass, Copper wire, Circuit board | 1 MW | High |
