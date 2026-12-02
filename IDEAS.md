@@ -36,9 +36,10 @@ Ships are made of modular parts. The full parts list, with cost to make and cost
 - **Converters:** fusion and fission converters take massive amounts of electricity, so the converter chain only works at huge scale.
 - **Stock:** tracked per ship.
 - **Mining tools:** the mass cannon, laser cannon, and charge launcher are mining tools, not combat weapons.
-- **Mass cannon:** chips pieces off a body for drills and grinders to work on. Kinetic ammo is the cost.
-- **Laser cannon:** slices a body precisely in a chosen direction, using heat and electricity.
-- **Charge launcher:** charges explode 10 seconds after launch and shatter a body into many pieces. Cheap, but messy.
+- **Mass cannon:** chips off pieces much smaller than the sphere it hits, so you can work with them early on. Each shot is a fixed Mass set by the ammo, not a fraction of the sphere, and the regolith slug chips a quarter as much. Kinetic ammo is the cost.
+- **Drill:** works like the Mass cannon, but slower, and it costs no materials. It makes tiny spheres that are easy to harvest.
+- **Laser cannon:** splits a sphere in half into two identical spheres, each with half the Mass. The power draw scales with the sphere's size, about its radius squared, since it cuts a disc. It leaves you a big but more manageable sphere to haul off. It uses heat and electricity.
+- **Charge launcher:** charges explode 10 seconds after launch and dislodge a sphere from its body, turning it into its own body with the Mass it carries. The sphere flies off under physics. Cheap, but messy.
 - **Starting out:** players get their first Fabricator and Assembler from stations, since both need level 2 materials to build.
 - **Selling:** unused elements can be sold to stations for credits. Stations sell parts and part blueprints for credits. Stations buy at 0.8x of an item's value and sell at full value. A blueprint unlocks building that part yourself, and you can still buy finished parts from stations without it.
 - **Credits:** prices and quest payouts are in `ECONOMY.md`. Elements are priced per Mass by rarity tier. Materials and parts are worth the sum of what's inside them, times 1.2 for each step.
@@ -83,7 +84,7 @@ Body types, what they're made of, and spawn weights are in `BODIES.md`.
 
 ## Celestial ranks
 
-- Your ship's total mass sets your title: Asteroid, then Moon, Planet, and Star.
+- Your ship's total mass sets your title: Asteroid, then Moon, Planet, and Star. The titles use the same Mass ranges as body types in `BODIES.md`.
 - A simple display shows your current title and the percentage of the way to the next rank.
 - Ranks are just titles. They don't unlock anything.
 
@@ -154,9 +155,12 @@ Station types and spawn weights are in `POIS.md`.
 - What does the early game look like after the starting ship?
 - Units are measured in Mass. How does mined element Mass turn into material amounts? This decides the amounts in material recipes.
 - Do Specialized producers need their rare material's recipe inputs, or do they make it from nothing?
-- What mass does each celestial rank need?
+- Are the placeholder Mass ranges for Asteroid, Moon, Planet, and Star right? Ranks use the same ones.
 - Gas giants, comets, and neutron stars are named as harvest sources but aren't in `BODIES.md` yet. Should they be added?
 - What's the right size bonus for bigger parts? The placeholder is 1.1x output for each tier above the first.
-- How much Mass does a sphere hold? Density in Mass per cubic meter sets how long a sphere lasts at 1 Mass per second per tier.
+- How much Mass does each Mass cannon or Drill shot chip off, and how much does the regolith slug chip? The slug is a quarter of the cannon's amount.
+- How much explosive does it take to dislodge a sphere? It could scale with the sphere's Mass or the area where it touches the body.
+- How should the laser's power draw be numbered? The rule is about the sphere's radius squared.
+- Cargo bays start 1 block wide and Tractor beams are untiered so far. How do their sizes and strength match the body sizes, since bodies run from a few Mass to trillions?
 - Elements and materials have random colors for now. What should a sensible color system be?
 - Should bodies move from the placeholder spheres to voxels using Fraktalia's Voxelica? It would let bodies change shape as they're worked on. First test whether a moving, rotating body can be carved, whether it can collide as a kinematic body, how fast carving and collider rebuilds are, how to read each voxel's element, and how to split disconnected pieces into new bodies.
