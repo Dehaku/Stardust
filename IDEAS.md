@@ -96,6 +96,7 @@ Parts that need open space work at a percentage set by how clear their exposed f
 - Each of these parts has one exposed face, set by how you rotate it. The other faces don't matter.
 - Five rays are cast from that face toward space: one from each corner-most block and one from the center block. For a Solar generator, the rays point toward the nearest star.
 - Each ray that reaches space without hitting anything adds 20%, so a part works at 0, 20, 40, 60, 80, or 100%. It's not entirely accurate, but it's cheap.
+- A 1-block part casts just one ray, so it works at 0 or 100%.
 - Parts that use exposure: Radiator, Solar generator, Scoop, Heat ejector, and Thruster. The Sensor array doesn't need line of sight.
 - The Solar generator's exposure combines with its other rules: it also makes more the closer it is to the star and the more directly it faces it.
 - The rays only run again when something changes, such as a part being placed, removed, or destroyed. They're worked through in a queue, one part (5 rays) per frame, so big vessels don't lag.
