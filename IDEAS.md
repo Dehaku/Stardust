@@ -43,7 +43,7 @@ Ships are made of modular parts. The full parts list, with cost to make and cost
 - **Cargo bay:** it's massive and very cheap, made from a basic material (Steel). It's a hollow cube, 9 wide at tier 1 and doubling every tier (9, 18, 36, 72, and so on, up to 4,608 at tier 10), so only its shell counts for cost and Mass. It has half the Mass per block (5 instead of 10), which halves its cost per block. A body inside is frozen and welded to the bay, so it doesn't move and its Mass is added to the bay's, which is easier on the physics engine. If the doors touch the body before they can close and weld, they open straight away. The doors have no collision or physics while opening or closing, so they never push the body.
 - **Tractor beam:** physics based, with no hard limits. A heavy body is simply hard to move.
 - **Crafting speed:** Fabricators and Assemblers craft 1 Mass per second per block, so a tier 1 crafts 1 Mass per second and a tier 2 crafts 27.
-- **Recipe amounts:** each recipe's inputs are equal shares of the output's Mass by default. Key recipes where that looks wrong are hand-set.
+- **Recipe amounts:** each recipe's inputs are equal shares of the output's Mass by default. Key recipes where that looks wrong are hand-set: Steel (98% Iron, 2% Carbon), Titanium alloy (90% Titanium, 10% Aluminum), and Circuit board (60% Copper wire, 35% Silicon, 5% Gold). More can be added as issues show up.
 - **Starting out:** players get their first Fabricator and Assembler from stations, since both need level 2 materials to build.
 - **Selling:** unused elements can be sold to stations for credits. Stations sell parts and part blueprints for credits. Stations buy at 0.8x of an item's value and sell at full value. A blueprint unlocks building that part yourself, and you can still buy finished parts from stations without it.
 - **Credits:** prices and quest payouts are in `ECONOMY.md`. Elements are priced per Mass by rarity tier. Materials and parts are worth the sum of what's inside them, times 1.2 for each step.
@@ -156,7 +156,5 @@ Station types and spawn weights are in `POIS.md`.
 
 ## Open questions
 
-- Which recipes should be hand-set instead of equal shares, and what should their percentages be?
-- Are the placeholder shutdown temperatures by part in `PARTS.md` right?
 - Elements and materials have random colors for now. What should a sensible color system be?
 - Should bodies move from the placeholder spheres to voxels using Fraktalia's Voxelica? It would let bodies change shape as they're worked on. First test whether a moving, rotating body can be carved, whether it can collide as a kinematic body, how fast carving and collider rebuilds are, how to read each voxel's element, and how to split disconnected pieces into new bodies.

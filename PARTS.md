@@ -59,8 +59,8 @@ Each part shuts down when it gets too hot, and starts again once it cools to 21�
 
 | Group | Shuts down at | Parts |
 |---|---|---|
-| Electronics | 100째C | Laser cannon, Tractor beam, Fabricator, Assembler, Builder bay, Transport bay, Electrolysis, Battery, Warp drive, Hyperdrive, Shield generator, Sensor array, Autopilot, Gyroscope, and the Specialized producers |
-| Machinery | 300째C | Cargo bay, Grinder, Drill, Mass cannon, Charge launcher, Coolant pump, Solar generator, Scoop, Refinery, Mooring clamp, Docking clamp |
+| Electronics | 150째C | Laser cannon, Tractor beam, Fabricator, Assembler, Builder bay, Transport bay, Electrolysis, Battery, Warp drive, Hyperdrive, Shield generator, Sensor array, Autopilot, Gyroscope, and the Specialized producers |
+| Machinery | 400째C | Cargo bay, Grinder, Drill, Mass cannon, Charge launcher, Coolant pump, Solar generator, Scoop, Refinery, Mooring clamp, Docking clamp |
 | Structure | 500째C | Hull / Frame, Storage bay, Heat sink, Radiator, Insulation, Lead plate, Heat ejector |
 | Hot parts | 1,000째C | Reinforced hull, Thruster, Fusion converter, Fission converter, Thermal generator, Burner, Fission generator, Fusion generator |
 

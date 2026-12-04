@@ -12,7 +12,7 @@ Converter recipes are loose, not real physics. Each one shows how many of each i
 - Elements are exempt from the limit, since they can be found and harvested. Converter recipes for elements can chain as deep as they like.
 - Don't add more stages than this unless explicitly told to. If a recipe does add stages, say so.
 - Items in brackets are alternatives, and any one of them works.
-- Recipe amounts: each input is an equal share of the output's Mass by default. Key recipes where that looks wrong are hand-set.
+- Recipe amounts: each input is an equal share of the output's Mass by default. Key recipes where that looks wrong are hand-set. So far those are Steel, Titanium alloy, and Circuit board, and more can be added as issues show up.
 - Exception: Builder drone is a level 3 material (made from level 2 materials), added by explicit request.
 
 ---
@@ -24,13 +24,13 @@ Converter recipes are loose, not real physics. Each one shows how many of each i
 | Water ice | Frozen water from comets and moons | Comets and ice moons | Hydrogen, Oxygen |
 | Regolith | Loose dust and rock on airless bodies | Airless moons and asteroids | Found naturally, not made |
 | Basalt | Volcanic rock, a common building stone | Volcanic planets and moons | Found naturally, not made |
-| Titanium alloy | Strong hull plating | — | Titanium, Aluminum |
+| Titanium alloy | Strong hull plating | — | 90% Titanium, 10% Aluminum |
 | Carbon fiber | Light structural composite | — | Carbon, Polymer |
 | Ceramic tile | Heat-resistant plating | — | Silicon, Oxygen, Aluminum |
 | Polymer | Insulation and seals | — | Carbon, Hydrogen |
 | Glass | Windows and lenses | — | Silicon, Oxygen, Calcium |
 | Copper wire | Conducts electricity | — | Copper |
-| Circuit board | Electronics for control parts | — | Copper wire, Silicon, Gold |
+| Circuit board | Electronics for control parts | — | 60% Copper wire, 35% Silicon, 5% Gold |
 | Superconductor coil | Low-loss power transfer | — | Copper wire, Titanium alloy, Helium |
 | Propellant | Fuel for thrusters | — | Hydrogen, Oxygen |
 | Ammonia | Volatile compound used as coolant and propellant | Ice worlds | Nitrogen, Hydrogen |
@@ -38,7 +38,7 @@ Converter recipes are loose, not real physics. Each one shows how many of each i
 | Explosive charge | Breaks up bodies for drills and mining | — | Nitrogen, Carbon, Oxygen |
 | Kinetic ammo | Ammo for the mass cannon | — | [Tungsten, Lead], Steel |
 | Regolith slug | Cheap mass cannon ammo. Deals 1/4 the effect of kinetic ammo | — | Regolith, Polymer |
-| Steel | Iron alloyed with carbon. Strong, common structural metal | — | Iron, Carbon |
+| Steel | Iron alloyed with carbon. Strong, common structural metal | — | 98% Iron, 2% Carbon |
 | Armor plating | Layered composite plating that absorbs hits | — | Steel, Ceramic tile |
 | Bearing | Low-friction support for spinning parts, such as gyroscope rotors | — | Steel, Graphite |
 | Actuator | Powered motion for clamps, cargo bay doors, and other moving parts | — | Copper wire, Steel |
