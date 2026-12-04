@@ -12,6 +12,7 @@ Converter recipes are loose, not real physics. Each one shows how many of each i
 - Elements are exempt from the limit, since they can be found and harvested. Converter recipes for elements can chain as deep as they like.
 - Don't add more stages than this unless explicitly told to. If a recipe does add stages, say so.
 - Items in brackets are alternatives, and any one of them works.
+- Recipe amounts: each input is an equal share of the output's Mass by default. Key recipes where that looks wrong are hand-set.
 - Exception: Builder drone is a level 3 material (made from level 2 materials), added by explicit request.
 
 ---

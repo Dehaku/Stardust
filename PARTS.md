@@ -13,7 +13,7 @@ Modular ship parts. Parts are 1 block unless their function says otherwise. They
 | Hull / Frame | Structural base that other parts attach to | Titanium alloy, Carbon fiber | None | None |
 | Reinforced hull | Hull block that's immune to collision damage. Useful for ramming and moving bodies kinetically | Armor plating | None | None |
 | Storage bay | Raises maximum matter capacity | Titanium alloy, Polymer | None | None |
-| Cargo bay | Massive hollow cube for carrying bodies: 9 wide at tier 1, doubling every tier (18, 36, 72, and so on). A body inside is frozen and welded to the bay and adds its Mass to it. The doors open straight away if they touch the body before they can close, and have no collision or physics while moving | Steel, at half the usual cost per block. Only the hollow shell counts | 10 kW | None |
+| Cargo bay | Massive hollow cube for carrying bodies: 9 wide at tier 1, doubling every tier (18, 36, 72, and so on). A body inside is frozen and welded to the bay and adds its Mass to it. The doors open straight away if they touch the body before they can close, and have no collision or physics while moving | Steel. Only the hollow shell counts, and it has half the Mass per block (5), so it costs half as much per block | 10 kW | None |
 | Grinder | Melts bodies in its harvest zone, as wide as the grinder and 1 block deep, harvesting them over time and moving the resources into the ship. A funnel-shaped physics collider covers the zone, so only spheres that fit through its opening, the grinder's width, can reach the zone. Each sphere in the zone gives up Mass per second equal to the Grinder's tier. Massive: 5 blocks wide, even the weakest one (see IDEAS.md Notes) | Steel, Bearing | 100 kW | High |
 | Drill | Mining tool. Works like the Mass cannon, but slower, and costs no materials. Chips a tenth as much per shot as a Mass cannon of the same tier, making tiny spheres that are easy to harvest. Fires 4 shots per second | Tungsten, Steel | 1 kW | Medium |
 | Mass cannon | Mining tool. Chips off pieces much smaller than the sphere, so you can work with them early on. Each shot chips off 5 Mass per block of the cannon, and the regolith slug chips a quarter as much. Fires 1 shot per second | Steel, Copper wire | [Kinetic ammo, Regolith slug] | Low |
@@ -23,8 +23,8 @@ Modular ship parts. Parts are 1 block unless their function says otherwise. They
 | Thruster | Gives speed. Needs exposure to space | Titanium alloy, Ceramic tile | Propellant | High |
 | Fusion converter | Fuses lighter elements into heavier ones | Superconductor coil, Circuit board, Tungsten | 1 GW | Intense |
 | Fission converter | Breaks elements into smaller elements | Superconductor coil, Boron, Lead | 1 GW | Intense |
-| Fabricator | Makes level 1 materials (made only from elements) | Steel, Actuator, Copper wire | 100 kW | Medium |
-| Assembler | Makes level 2 materials (made from level 1 materials), plus Builder drones (level 3) | Circuit board, Actuator, Steel | 100 kW | Medium |
+| Fabricator | Makes level 1 materials (made only from elements). Crafts 1 Mass per second per block | Steel, Actuator, Copper wire | 100 kW | Medium |
+| Assembler | Makes level 2 materials (made from level 1 materials), plus Builder drones (level 3). Crafts 1 Mass per second per block | Circuit board, Actuator, Steel | 100 kW | Medium |
 | Builder bay | Holds Builder drones and releases 1 per part being built. Each drone launches outward, curves toward the construction, and returns when it's done | Steel, Actuator, Circuit board | 100 kW | Low |
 | Transport bay | Launches a storage drone carrying matter or parts to another ship you own. The sending ship needs one | Steel, Actuator, Circuit board | A low amount of materials per launch, plus electricity that scales with distance and rises exponentially past a short range | Low |
 | Electrolysis | Turns water ice into hydrogen and oxygen, and ammonia into nitrogen and hydrogen | Copper wire, Titanium alloy | 100 kW | Low |
@@ -53,17 +53,30 @@ Modular ship parts. Parts are 1 block unless their function says otherwise. They
 
 ---
 
+## Shutdown temperatures
+
+Each part shuts down when it gets too hot, and starts again once it cools to 21°C. These are placeholders by group.
+
+| Group | Shuts down at | Parts |
+|---|---|---|
+| Electronics | 100°C | Laser cannon, Tractor beam, Fabricator, Assembler, Builder bay, Transport bay, Electrolysis, Battery, Warp drive, Hyperdrive, Shield generator, Sensor array, Autopilot, Gyroscope, and the Specialized producers |
+| Machinery | 300°C | Cargo bay, Grinder, Drill, Mass cannon, Charge launcher, Coolant pump, Solar generator, Scoop, Refinery, Mooring clamp, Docking clamp |
+| Structure | 500°C | Hull / Frame, Storage bay, Heat sink, Radiator, Insulation, Lead plate, Heat ejector |
+| Hot parts | 1,000°C | Reinforced hull, Thruster, Fusion converter, Fission converter, Thermal generator, Burner, Fission generator, Fusion generator |
+
+---
+
 ## Specialized producers
 
-Each one makes a single rare material. They can't be built. They're gained from station quests or by looting derelict ships in the void (rare POIs, see POIS.md). Their running cost is low.
+Each one makes a single rare material. They can't be built. They're gained from station quests or by looting derelict ships in the void (rare POIs, see POIS.md). They use the rare material's recipe inputs and are slow, 0.1 Mass per second per block, so supply is the limit. Stations still pay the rare premium.
 
 | Part | Function | Cost to make | Cost to use | Heat made |
 |---|---|---|---|---|
-| Specialized producer [Moovium] | Makes Moovium only | Not buildable | 1 kW | Low |
-| Specialized producer [Helium-3] | Makes Helium-3 only | Not buildable | 1 kW | Low |
-| Specialized producer [Cryonite] | Makes Cryonite only | Not buildable | 1 kW | Low |
-| Specialized producer [Neutronium] | Makes Neutronium only | Not buildable | 1 kW | Low |
-| Specialized producer [Pyrium] | Makes Pyrium only | Not buildable | 1 kW | Low |
-| Specialized producer [Voidglass] | Makes Voidglass only | Not buildable | 1 kW | Low |
-| Specialized producer [Gravitite] | Makes Gravitite only | Not buildable | 1 kW | Low |
-| Specialized producer [Starsteel] | Makes Starsteel only | Not buildable | 1 kW | Low |
+| Specialized producer [Moovium] | Makes Moovium only, from its recipe inputs, at 0.1 Mass per second per block | Not buildable | Recipe inputs, plus 1 kW | Low |
+| Specialized producer [Helium-3] | Makes Helium-3 only, from its recipe inputs, at 0.1 Mass per second per block | Not buildable | Recipe inputs, plus 1 kW | Low |
+| Specialized producer [Cryonite] | Makes Cryonite only, from its recipe inputs, at 0.1 Mass per second per block | Not buildable | Recipe inputs, plus 1 kW | Low |
+| Specialized producer [Neutronium] | Makes Neutronium only, from its recipe inputs, at 0.1 Mass per second per block | Not buildable | Recipe inputs, plus 1 kW | Low |
+| Specialized producer [Pyrium] | Makes Pyrium only, from its recipe inputs, at 0.1 Mass per second per block | Not buildable | Recipe inputs, plus 1 kW | Low |
+| Specialized producer [Voidglass] | Makes Voidglass only, from its recipe inputs, at 0.1 Mass per second per block | Not buildable | Recipe inputs, plus 1 kW | Low |
+| Specialized producer [Gravitite] | Makes Gravitite only, from its recipe inputs, at 0.1 Mass per second per block | Not buildable | Recipe inputs, plus 1 kW | Low |
+| Specialized producer [Starsteel] | Makes Starsteel only, from its recipe inputs, at 0.1 Mass per second per block | Not buildable | Recipe inputs, plus 1 kW | Low |

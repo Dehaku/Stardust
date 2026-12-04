@@ -15,6 +15,11 @@ The natural material is part of a body's mix, just like the elements. It's harve
 
 "Ice moons" and "volcanic moons" in other docs mean moons whose natural material is water ice or basalt.
 
+**Variants** are not separate types. They're versions of the types above:
+- **Gas giant:** a Planet you can only harvest with the Scoop.
+- **Comet:** an Asteroid made of ice.
+- **Neutron star:** a Star, and where Neutronium is found.
+
 ---
 
 ## Placeholder body model

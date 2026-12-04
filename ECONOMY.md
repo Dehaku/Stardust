@@ -6,7 +6,7 @@ Credit prices and quest payouts. All numbers are placeholders to tune later, and
 
 - **Elements are the keystone.** Each element has a price per 1 Mass, set by rarity tier. Everything else is built from those prices.
 - **Every step adds 1.2x.** A material is worth the sum of the elements inside it, times 1.2. A material made from another material is worth its sum times 1.2 again. A part is worth the sum of its materials times 1.2 once more. The 1.2x stands for the effort and electricity of making it.
-- **Equal shares.** Until recipe amounts are set, each input in a recipe is an equal share of the output's Mass. A material's price per Mass is the average of its inputs times 1.2.
+- **Equal shares.** By default, each input in a recipe is an equal share of the output's Mass. Key recipes where that looks wrong are hand-set. A material's price per Mass is the average of its inputs, weighted by their shares, times 1.2.
 - **Natural materials are priced by what they break down into.** The price is the sum of their elements, with no markup. See the breakdown tables in `MATERIALS.md`.
 - **Rare materials** are priced like any made material, then times 10 as a rarity premium.
 - **Parts:** every block needs 10 Mass of materials, split equally across the part's listed materials. A part's price is the sum of its materials times 1.2.
@@ -306,4 +306,5 @@ Part: 10 Mass of Lead is 30, times 1.2 = **36 credits**. It's one step at 1.2x. 
 - **Converters:** a converter can turn cheap elements into pricier ones, like 9 Helium (9 credits) into 4 Beryllium (12 credits). Massive electricity is the only limit.
 - **Cheap parts:** most parts cost 15 to 100 credits per block, which is a fraction of one quest. Only Grinders and Refineries, and the Moovium and Voidglass parts, cost much more.
 - **Lead plates:** at 36 credits per block, covering both faces of a 5-wide part takes 50 blocks of plate and 1,800 credits, whether they're placed as one flat plate per face or as single blocks.
-- **Cargo bay:** it's a hollow cube, so only the shell counts. I assumed 1-block-thick walls, which is 386 blocks at tier 1. At half the usual cost per block (7.2 for Steel), that's about 2,800 credits, against about 10,500 if it were solid. The shell grows with surface area, so tier 2 is about 12,500 credits and tier 3 about 53,000.
+- **Cargo bay:** it's a hollow cube, so only the shell counts. It has 1-block-thick walls, 386 blocks at tier 1, and half the Mass per block (5 instead of 10), which halves the cost per block to 7.2 for Steel. That's about 2,800 credits, against about 10,500 if it were solid. The shell grows with surface area, so tier 2 is about 12,500 credits and tier 3 about 53,000.
+- **Rare producers:** they use the rare material's recipe inputs, so a rare material costs about its elements to make but sells at the 10x premium. They only make 0.1 Mass per second per block, so supply is the limit. A 1-block Moovium producer makes about 6 Mass per minute, worth about 170 credits at full value.
