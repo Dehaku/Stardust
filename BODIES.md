@@ -22,13 +22,13 @@ The natural material is part of a body's mix, just like the elements. It's harve
 
 ---
 
-## Placeholder body model
+## Body model
 
-For now, a body is a cluster of overlapping spheres, like a rubble pile.
+Bodies are voxel volumes made with Fraktalia's Voxelica for Unity. Testing showed it works well, so the placeholder sphere model is retired. Each body is its own volume, so it can move, rotate, and change shape as you work on it.
 
-**Size**
-- Density is 10 Mass per cubic meter, so a sphere's radius is (Mass × 0.024) to the power of one third. A block is 1 meter.
-- Because Mass and size are tied together, even the biggest bodies stay a manageable size:
+**Size and Mass**
+- Density is 10 Mass per cubic meter. A body's Mass is the volume of its voxels times 10. A block is 1 meter.
+- For reference, a body shaped like a sphere has a radius of (Mass × 0.024) to the power of one third:
 
 | Mass | Radius |
 |---|---|
@@ -40,21 +40,20 @@ For now, a body is a cluster of overlapping spheres, like a rubble pile.
 | 1 trillion | 2.9 km |
 | 100 trillion | 13 km |
 
-**Generation**
-- A body generates with 10 to 40 spheres, and its total Mass is divided among them. After that it can have fewer, because spheres can be mined away or dislodged. A new body made by a tool can be a single sphere.
-- Sphere size is uncapped. Spheres can be immense.
-- Sphere sizes vary from 0.5x to 4x of the body's average sphere, and the Mass is adjusted so the total matches the body's Mass. Sizes are weighted toward small, so there are fewer big spheres.
-- Each sphere holds a random mixture of the body's composition, so they differ from one another. The outermost spheres have a higher concentration of the natural material (the covering) than the inner ones.
-- A body is many spheres, so its total Mass is mostly about how many it has and how big they are. For a body quest, what matters is the overall size of the body you find.
-- Each sphere's color skews toward the material it's mostly made of. For now every element and material has a random color. A more sensible color scheme comes after prototyping or the move to voxels.
-- Later this may change to voxels, where every voxel in the zone is harvested the same way. See the Open questions in `IDEAS.md`.
+**Composition**
+- Each voxel holds one element or natural material, kept in an extra data layer of the volume.
+- The natural material (the covering) has a higher concentration toward the outside of a body than the inside.
+- A voxel's color skews toward the material it's mostly made of. For now every element and material has a random color. A more sensible color scheme comes later.
+- A body's total Mass is its size. For a body quest, what matters is the overall size of the body you find.
 
 **How the tools work on a body**
-- **Grinder:** it harvests every sphere that overlaps its harvest zone. Each sphere gives up Mass equal to the Grinder's tier per second, so tier 1 takes 1 per second and tier 7 takes 7. The sphere shrinks as its Mass is taken, and it's gone when its Mass is gone. Only spheres that fit through the funnel opening, which is the grinder's width, can reach the zone. A giant sphere is too big to process, which is what the other tools are for.
-- **Mass cannon:** it chips off pieces much smaller than the sphere, so you can work with them in the early game. Each shot chips off 5 Mass per block of the cannon, not a fraction of the sphere, so tier 1 chips 5, tier 2 chips 135, and tier 3 chips 625. The regolith slug chips a quarter as much, and it fires 1 shot per second. Chips come from the outside first, so early chips are mostly the natural material.
-- **Drill:** it acts like the Mass cannon, but slower, and it costs no materials. It chips a tenth as much per shot as a Mass cannon of the same tier, making tiny spheres that are easy to harvest. It fires 4 shots per second.
-- **Laser cannon:** it splits a sphere in half into two identical spheres, each with half the Mass and about 0.79 of the radius. A cut takes time based on the sphere's cut area, about π × radius². A tier 1 laser puts out 1 MW and cuts 5 square meters per second, and higher tiers put out more MW and cut faster. A 4,000 Mass sphere takes about 13 seconds at tier 1, and a million-Mass sphere about 9 minutes. The sphere keeps its cut progress, so you can pull off if you run out of power or heat and pick up later without losing progress. It leaves you a big but more manageable sphere to haul off.
-- **Charge launcher:** an explosive charge dislodges a sphere from the body altogether. The sphere becomes its own body with the Mass it carries, and it flies off under physics. A sphere takes explosive Mass equal to its radius in meters, squared. For example, a 4,000 Mass sphere takes about 21, and a million-Mass sphere about 830.
-- **Splitting:** when a sphere is removed, any group of spheres that loses its connection to the rest becomes its own body.
+
+These carry over from the sphere model. Anything marked "to be set" needs a voxel version.
+- **Grinder:** its harvest zone, as wide as the grinder and 1 block deep, melts every voxel in the zone over time and moves the resources into the ship. A higher tier mines faster. The funnel is a physics collider covering the zone, so a body too big to fit through the funnel opening, which is the grinder's width, can't be pushed against it. The exact rate per voxel is to be set.
+- **Mass cannon:** it chips pieces off a body so you can work with them early on. Each shot chips off 5 Mass per block of the cannon, so tier 1 chips 5, tier 2 chips 135, and tier 3 chips 625. The regolith slug chips a quarter as much, and it fires 1 shot per second. Chips come from the outside first, so early chips are mostly the natural material.
+- **Drill:** it acts like the Mass cannon, but slower, and it costs no materials. It chips a tenth as much per shot as a Mass cannon of the same tier, making tiny chips that are easy to harvest. It fires 4 shots per second.
+- **Laser cannon:** it cuts a body in two over time. A tier 1 laser puts out 1 MW and cuts 5 square meters per second, and higher tiers put out more MW and cut faster. The body keeps its cut progress, so you can pull off if you run out of power or heat and pick up later without losing progress. How the cut works on voxels is to be set.
+- **Charge launcher:** an explosive charge goes off 10 seconds after launch and dislodges a chunk from the body. The chunk becomes its own body with the Mass it carries, and it flies off under physics. How much explosive it takes is to be set. The sphere version used the sphere's radius in meters, squared.
+- **Splitting:** when part of a body loses its connection to the rest, it becomes its own body. Voxelica has no built-in way to detect this, so it needs custom code.
 - **Cargo bay:** it's a massive, very cheap hollow cube, 9 wide at tier 1 and doubling every tier. A body inside is frozen and welded to the bay, so it doesn't move, and its Mass is added to the bay's. That's easier on the physics engine. If the doors touch the body before they can close and weld, they open straight away. The doors have no collision or physics while opening or closing, so they never push the body.
 - **Tractor beam:** it's physics based, with no hard limits. A heavy body is simply hard to move.
