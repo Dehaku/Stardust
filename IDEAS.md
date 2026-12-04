@@ -24,7 +24,7 @@ Ships are made of modular parts. The full parts list, with cost to make and cost
 ## Notes
 
 - **Matter:** any element or material that gets harvested, such as iron, silicon, helium, or hydrogen.
-- **Grinders:** have a harvest zone in front of them, as wide as the grinder and 1 block deep. It "melts" the body in the zone, which just means harvesting it over time: every voxel in the zone is reduced and its resources move into the ship. More voxels in the zone means faster mining, so a wider grinder naturally mines faster, and each tier also adds to the speed directly. The exact rate per voxel is still to be set. A funnel covers the zone. It's a physics collider that leads to the harvest plane, and it doesn't do anything to the material. It stops you pushing the grinder up against a giant body, so you have to shrink the body with mining equipment or drag it to a station. Grinders are massive: 5 blocks wide, even the weakest one. This encourages moving bodies to stations.
+- **Grinders:** have a harvest zone in front of them, as wide as the grinder and 1 block deep. It "melts" the body in the zone, which just means harvesting it over time: every voxel in the zone is reduced and its resources move into the ship. More voxels in the zone means faster mining, so a wider grinder naturally mines faster, and each tier also adds to the speed directly. Each voxel in the zone melts away over 100 seconds divided by the tier, so tier 1 takes 100 seconds and tier 10 takes 10. A full tier 1 zone gives about 2.5 Mass per second. A funnel covers the zone. It's a physics collider that leads to the harvest plane, and it doesn't do anything to the material. It stops you pushing the grinder up against a giant body, so you have to shrink the body with mining equipment or drag it to a station. Grinders are massive: 5 blocks wide, even the weakest one. This encourages moving bodies to stations.
 - **Part size:** parts are 1 block unless stated otherwise. Parts can take up multiple slots and are always cuboid.
 - **Heat:** tracked per part. Heat spreads between neighboring parts over time. An overheated part shuts down until it cools to ambient temperature (21°C). Each part has its own shutdown temperature (see `PARTS.md`).
 - **Radiators:** a radiator's efficiency is set by how many of its exposed face's 5 rays reach space (see Exposure below). Big ships have a heat problem deep inside, so exposed blocks become a design goal.
@@ -38,7 +38,7 @@ Ships are made of modular parts. The full parts list, with cost to make and cost
 - **Mining tools:** the mass cannon, laser cannon, and charge launcher are mining tools, not combat weapons.
 - **Mass cannon:** chips pieces off a body so you can work with them early on. Each shot chips off 5 Mass per block of the cannon, so tier 1 chips 5, tier 2 chips 135, and tier 3 chips 625. The regolith slug chips a quarter as much. It fires 1 shot per second. Kinetic ammo is the cost.
 - **Drill:** works like the Mass cannon, but slower, and it costs no materials. It chips a tenth as much per shot as a Mass cannon of the same tier, making tiny chips that are easy to harvest. It fires 4 shots per second.
-- **Laser cannon:** cuts a body in two. A cut takes time based on the cut area. A tier 1 laser puts out 1 MW and cuts 5 square meters per second, and higher tiers put out more MW and cut faster. The body keeps its cut progress, so you can pull off if you run out of power or heat without losing progress. It leaves you big but more manageable pieces to haul off. It uses heat and electricity.
+- **Laser cannon:** cuts a body in two along a flat plane, removing a thin slab, and the body splits when the cut is through. A cut takes time based on the cut area. A tier 1 laser puts out 1 MW and cuts 5 square meters per second, and higher tiers put out more MW and cut faster. The body keeps its cut progress, so you can pull off if you run out of power or heat without losing progress. It leaves you big but more manageable pieces to haul off. It uses heat and electricity.
 - **Charge launcher:** charges explode 10 seconds after launch and dislodge a chunk of a body, turning it into its own body with the Mass it carries. The chunk flies off under physics. How much explosive it takes is still to be set. Cheap, but messy.
 - **Cargo bay:** it's massive and very cheap, made from a basic material (Steel). It's a hollow cube, 9 wide at tier 1 and doubling every tier (9, 18, 36, 72, and so on, up to 4,608 at tier 10), so only its shell counts for cost and Mass. It has half the Mass per block (5 instead of 10), which halves its cost per block. A body inside is frozen and welded to the bay, so it doesn't move and its Mass is added to the bay's, which is easier on the physics engine. If the doors touch the body before they can close and weld, they open straight away. The doors have no collision or physics while opening or closing, so they never push the body.
 - **Tractor beam:** physics based, with no hard limits. A heavy body is simply hard to move.
@@ -156,12 +156,8 @@ Station types and spawn weights are in `POIS.md`.
 
 ## Open questions
 
-- Elements and materials have random colors for now. What should a sensible color system be?
-- Grinder rate: how much Mass does each voxel in the zone give up per second at each tier?
-- How big is a voxel? A 1 meter voxel holds 10 Mass, which is more than the tier 1 Mass cannon chip (5 Mass).
-- How are body shapes generated: lumpy noise, a cluster of blobs, or something else?
-- What do Mass cannon and Drill chips become: small bodies, pickups, or loose debris?
-- How does the laser cut a voxel body in two?
-- How do charges dislodge a chunk of a voxel body, and how much explosive does it take?
-- How do we detect when part of a body is cut off, so it becomes its own body?
-- How do huge bodies work, since a planet or star can't be voxelized at full resolution?
+- What do Mass cannon and Drill chips become? Leaning toward small separate bodies, but that could get laggy. Options: small separate voxel bodies; pooled lightweight debris that the Grinder and Scoop can harvest; or pooled debris below a Mass limit, with bigger chips becoming real bodies.
+
+- How do charges dislodge a chunk of a body, and how much explosive does it take? Options: a crater sized by the explosive; chunks that break off along seams from the cluster-of-blobs shapes; or a loosening blast that cracks voxels for the cannon or Drill to finish.
+- How do we detect when part of a body is cut off, so it becomes its own body? Options: a flood fill after each big edit; a check only after laser and explosive edits; or pre-defined chunk IDs from generation, so splitting just separates the IDs.
+- How do huge bodies work, since a planet or star can't be voxelized at full resolution? Options: only voxelize near the work, with a body stored as a seed plus your edits; voxelize bodies below a Mass limit and work on surface patches of bigger ones; or don't carve planets and stars at all.
