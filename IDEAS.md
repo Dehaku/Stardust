@@ -157,7 +157,6 @@ Station types and spawn weights are in `POIS.md`.
 ## Open questions
 
 - What do Mass cannon and Drill chips become? Leaning toward small separate bodies, but that could get laggy. Options: small separate voxel bodies; pooled lightweight debris that the Grinder and Scoop can harvest; or pooled debris below a Mass limit, with bigger chips becoming real bodies.
-
 - How do charges dislodge a chunk of a body, and how much explosive does it take? Options: a crater sized by the explosive; chunks that break off along seams from the cluster-of-blobs shapes; or a loosening blast that cracks voxels for the cannon or Drill to finish.
 - How do we detect when part of a body is cut off, so it becomes its own body? Options: a flood fill after each big edit; a check only after laser and explosive edits; or pre-defined chunk IDs from generation, so splitting just separates the IDs.
 - How do huge bodies work, since a planet or star can't be voxelized at full resolution? Options: only voxelize near the work, with a body stored as a seed plus your edits; voxelize bodies below a Mass limit and work on surface patches of bigger ones; or don't carve planets and stars at all.
