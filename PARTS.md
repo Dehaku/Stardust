@@ -21,6 +21,7 @@ Modular ship parts. Parts are 1 block unless their function says otherwise. They
 | Charge launcher | Mining tool. Launches explosive charges that go off 10 seconds later and dislodge a chunk of a body, turning it into its own body with the Mass it carries. Cheap, but messy | Steel, Actuator | Explosive charge | Low |
 | Tractor beam | Moves matter without touching it. Physics based, with no hard limits | Moovium | 100 kW | Low |
 | Thruster | Gives speed. Needs exposure to space | Titanium alloy, Ceramic tile | Propellant | High |
+| Photon thruster | Gives speed from light, with no propellant. Turns electricity into a focused beam and pushes off the recoil. Needs exposure to space. Very weak, about a twentieth of a Thruster's thrust per block, so it suits light ships and station-keeping | Glass, Circuit board | 1 MW | Medium |
 | Fusion converter | Fuses lighter elements into heavier ones | Superconductor coil, Circuit board, Tungsten | 1 GW | Intense |
 | Fission converter | Breaks elements into smaller elements | Superconductor coil, Boron, Lead | 1 GW | Intense |
 | Fabricator | Makes level 1 materials (made only from elements). Crafts 1 Mass per second per block | Steel, Actuator, Copper wire | 100 kW | Medium |
@@ -59,7 +60,7 @@ Each part shuts down when it gets too hot, and starts again once it cools to 21�
 
 | Group | Shuts down at | Parts |
 |---|---|---|
-| Electronics | 150째C | Laser cannon, Tractor beam, Fabricator, Assembler, Builder bay, Transport bay, Electrolysis, Battery, Warp drive, Hyperdrive, Shield generator, Sensor array, Autopilot, Gyroscope, and the Specialized producers |
+| Electronics | 150째C | Laser cannon, Tractor beam, Photon thruster, Fabricator, Assembler, Builder bay, Transport bay, Electrolysis, Battery, Warp drive, Hyperdrive, Shield generator, Sensor array, Autopilot, Gyroscope, and the Specialized producers |
 | Machinery | 400째C | Cargo bay, Grinder, Drill, Mass cannon, Charge launcher, Coolant pump, Solar generator, Scoop, Refinery, Mooring clamp, Docking clamp |
 | Structure | 500째C | Hull / Frame, Storage bay, Heat sink, Radiator, Insulation, Lead plate, Heat ejector |
 | Hot parts | 1,000째C | Reinforced hull, Thruster, Fusion converter, Fission converter, Thermal generator, Burner, Fission generator, Fusion generator |
