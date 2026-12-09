@@ -167,6 +167,7 @@ Grinders and Refineries are 5 × 5 × 5 cubes, 125 blocks, so their price is the
 | Transport bay | 35.6 | 1 | 35.6 |
 | Lead plate | 36.0 | 1 | 36.0 |
 | Fission converter | 36.7 | 27 | 991.9 |
+| Ooze beam | 36.8 | 1 | 36.8 |
 | Laser cannon | 38.4 | 1 | 38.4 |
 | Electrolysis | 41.8 | 1 | 41.8 |
 | Fusion converter | 44.0 | 27 | 1,187.6 |

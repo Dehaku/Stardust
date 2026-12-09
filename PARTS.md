@@ -18,6 +18,7 @@ Modular ship parts. Parts are 1 block unless their function says otherwise. They
 | Drill | Mining tool. Works like the Mass cannon, but slower, and costs no materials. Chips a tenth as much per shot as a Mass cannon of the same tier, making tiny chips that are easy to harvest. Fires 4 shots per second | Tungsten, Steel | 1 kW | Medium |
 | Mass cannon | Mining tool. Chips pieces off a body so you can work with them early on. Each shot chips off 5 Mass per block of the cannon, and the regolith slug chips a quarter as much. Fires 1 shot per second | Steel, Copper wire | [Kinetic ammo, Regolith slug] | Low |
 | Laser cannon | Mining tool. Cuts a body in two along a flat plane, leaving big but more manageable pieces to haul off. A cut takes time based on the cut area, and the body keeps its cut progress if you pull off, so nothing is lost if you run out of power or heat. Higher tiers put out more MW and cut faster | Glass, Copper wire, Circuit board | 1 MW at tier 1 (cuts 5 square meters per second), more at higher tiers, while cutting | High |
+| Ooze beam | Mining tool. A beam that, on hitting a voxel body, flood fills the element it hit out to a set distance and caches those voxels. It then keeps melting and harvesting just that element | Glass, Superconductor coil, Circuit board | 500 kW while beaming | High |
 | Charge launcher | Mining tool. Launches explosive charges that go off 10 seconds later and dislodge a chunk of a body, turning it into its own body with the Mass it carries. Cheap, but messy | Steel, Actuator | Explosive charge | Low |
 | Tractor beam | Moves matter without touching it. Physics based, with no hard limits | Moovium | 100 kW | Low |
 | Thruster | Gives speed. Needs exposure to space | Titanium alloy, Ceramic tile | Propellant | High |
@@ -59,7 +60,7 @@ Each part shuts down when it gets too hot, and starts again once it cools to 21�
 
 | Group | Shuts down at | Parts |
 |---|---|---|
-| Electronics | 150째C | Laser cannon, Tractor beam, Fabricator, Assembler, Builder bay, Transport bay, Electrolysis, Battery, Warp drive, Hyperdrive, Shield generator, Sensor array, Autopilot, Gyroscope, and the Specialized producers |
+| Electronics | 150째C | Laser cannon, Ooze beam, Tractor beam, Fabricator, Assembler, Builder bay, Transport bay, Electrolysis, Battery, Warp drive, Hyperdrive, Shield generator, Sensor array, Autopilot, Gyroscope, and the Specialized producers |
 | Machinery | 400째C | Cargo bay, Grinder, Drill, Mass cannon, Charge launcher, Coolant pump, Solar generator, Scoop, Refinery, Mooring clamp, Docking clamp |
 | Structure | 500째C | Hull / Frame, Storage bay, Heat sink, Radiator, Insulation, Lead plate, Heat ejector |
 | Hot parts | 1,000째C | Reinforced hull, Thruster, Fusion converter, Fission converter, Thermal generator, Burner, Fission generator, Fusion generator |
